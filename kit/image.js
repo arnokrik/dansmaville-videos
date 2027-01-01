@@ -9,15 +9,15 @@ export function creerImage(R,W,H){
  const mat=(u,f)=>new T.ShaderMaterial({uniforms:Object.fromEntries(Object.entries(u).map(([k,x])=>[k,{value:x}])),vertexShader:V,fragmentShader:'varying vec2 v;\n'+f,depthTest:false,depthWrite:false,toneMapped:false});
  const LIN='uniform sampler2D d;uniform float n,f;float lin(vec2 p){float z=texture2D(d,p).x*2.-1.;return 2.*n*f/(f+n-z*(f-n));}\n';
  const AO=mat({d:S.depthTexture,n:.1,f:100,tx:new T.Vector2(1/W,1/H),k:new T.Vector2(1,1)},LIN+`uniform vec2 tx,k;
- vec3 P(vec2 p){float z=lin(p);return vec3((p*2.-1.)*k*z,-z);}
- void main(){float z=lin(v);if(z>140.){gl_FragColor=vec4(1.);return;}
- vec3 p=P(v),r=P(v+vec2(tx.x,0.))-p,l=p-P(v-vec2(tx.x,0.)),u=P(v+vec2(0.,tx.y))-p,b=p-P(v-vec2(0.,tx.y));
+ vec3 P(vec2 p){p=(floor(p/tx)+.5)*tx;float z=lin(p);return vec3((p*2.-1.)*k*z,-z);}
+ void main(){vec2 v0=v+tx*.5;float z=lin(v0);if(z>140.){gl_FragColor=vec4(1.);return;}
+ vec3 p=P(v0),r=P(v0+vec2(tx.x,0.))-p,l=p-P(v0-vec2(tx.x,0.)),u=P(v0+vec2(0.,tx.y))-p,b=p-P(v0-vec2(0.,tx.y));
  vec3 N=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(u.z)<abs(b.z)?u:b));
- float ra=.055*z+.03,a0=6.2832*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),o=0.;
- for(int i=0;i<9;i++){float s=(float(i)+.5)/9.,a=a0+float(i)*2.39996;vec2 q=v+vec2(cos(a),sin(a))*s*ra/z/k*.5;
+ float ra=.055*z+.03,o=0.;ivec2 g=ivec2(gl_FragCoord.xy)&3;int y=g.x^g.y,bb=((y&1)<<3)|((g.y&1)<<2)|(y&2)|((g.y&2)>>1);float a0=6.2832*float(bb)/16.,j=(float((bb*5+3)&15)+.5)/16.;
+ for(int i=0;i<9;i++){float s=(float(i)+j)/9.,a=a0+float(i)*2.39996;vec2 q=v0+vec2(cos(a),sin(a))*s*ra/z/k*.5;
  vec3 e=P(q)-p;float m=dot(e,e);o+=max(0.,dot(e,N)-.004*z)/(m+.0004*z*z)*max(0.,1.-m/(ra*ra*1.6));}
  gl_FragColor=vec4(vec3(clamp(1.-o*ra*.253,0.,1.)),1.);}`);
- const FL=mat({t:null,d:S.depthTexture,n:.1,f:100,dir:new T.Vector2()},LIN+`uniform sampler2D t;uniform vec2 dir;void main(){float z=lin(v),s=0.,w=0.;for(int i=-3;i<=3;i++){vec2 q=v+dir*float(i);float e=exp(-abs(lin(q)-z)/(z*.02))*(1.-abs(float(i))*.2);s+=texture2D(t,q).x*e;w+=e;}gl_FragColor=vec4(vec3(s/w),1.);}`);
+ const FL=mat({t:null,d:S.depthTexture,n:.1,f:100,dir:new T.Vector2(),c:new T.Vector2(.5/W,.5/H)},LIN+`uniform sampler2D t;uniform vec2 dir,c;void main(){float z=lin(v+c),s=0.,w=0.;for(int i=-3;i<=3;i++){vec2 q=v+dir*float(i);float e=exp(-abs(lin(q+c)-z)/(z*.02))*(1.-abs(float(i))*.25);s+=texture2D(t,q).x*e;w+=e;}gl_FragColor=vec4(vec3(s/w),1.);}`);
  const DN=mat({t:null,tx:new T.Vector2(),s:0},`uniform sampler2D t;uniform vec2 tx;uniform float s;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)c+=min(texture2D(t,v+tx*(vec2(i%2,i/2)*2.-1.)).rgb,vec3(6.));c*=.25;float l=max(c.r,max(c.g,c.b));if(s>0.)c*=smoothstep(s,s+.5,l);gl_FragColor=vec4(c,1.);}`);
  const GA=mat({t:null,dir:new T.Vector2()},`uniform sampler2D t;uniform vec2 dir;void main(){vec3 c=texture2D(t,v).rgb*.227;c+=(texture2D(t,v+dir*1.385).rgb+texture2D(t,v-dir*1.385).rgb)*.316;c+=(texture2D(t,v+dir*3.231).rgb+texture2D(t,v-dir*3.231).rgb)*.0702;gl_FragColor=vec4(c,1.);}`);
  const CO=mat({t:S.texture,ao:a1.texture,b1:b1.texture,b2:b2.texture,b3:b3.texture,d:S.depthTexture,n:.1,f:100,foc:5,flou:1,ex:1,sat:1.08,teinte:new T.Color('#ffffff'),vig:.3},LIN+`uniform sampler2D t,ao,b1,b2,b3;uniform float foc,flou,ex,sat,vig;uniform vec3 teinte;

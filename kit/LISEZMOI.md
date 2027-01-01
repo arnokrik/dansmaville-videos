@@ -29,6 +29,7 @@ Copier `kit/` ailleurs que dans le dépôt, puis `./installer.sh`.
 - Air : `ambiance(scene, 'pollen' | 'petales' | 'feuilles' | 'neige' | 'pluie' | 'lucioles' | 'poussiere', ...)`, avec `.visible` pour l'arrêter.
 - Matières : `MT(couleur, motif)` pour tout grand mur, sol ou toit (herbe, bitume, brique, bois, tuile, platre, carreau, pave, terre), `M` pour les objets et les personnages, `MB` pour ce qui brille. Jamais un grand mur nu : meubler (étagère, cadre, plante, fenêtre, tapis, lampe) et placer quelque chose au premier plan, au milieu et au fond.
 - Un nouveau décor fixe se termine par `fusion(groupe)`, sinon le rendu ralentit. Ne pas fusionner ce qui bouge.
+- Ombres : pour un petit décor, `s.box(rayon, x, y, z)` centre la lumière sur la pièce (rayon 5 à 9 en intérieur, 10 à 24 dehors). Plus le rayon est petit, plus l'ombre est nette.
 - Réglages par scène : `s.image = {flou, ex, sat, vig, teinte}` (flou du fond, exposition, saturation, bords sombres, teinte). Visage trop sombre : monter `ex` à 1.15. Ne pas activer ANTICRENELAGE (deux fois plus lent).
 - Caméra : angle 35 à 50, à hauteur des yeux ou un peu dessous, mouvement doux. Alterner très gros plan, plan moyen et plan large.
 - `shot(p(i), decor, (u,t)=>{…look(…)}, [{t,x,y,s,c}])` : un plan qui débute avec la phrase i. u = secondes depuis le début du plan. Placer dans chaque plan tout ce qui doit être visible : les personnages ajoutés avec `add(decor, nom, perso)` sont masqués à chaque image.
