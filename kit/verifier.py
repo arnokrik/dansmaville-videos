@@ -18,4 +18,5 @@ for i,l in enumerate(P):
     r=difflib.SequenceMatcher(None,norm(h),norm(l['s'])).ratio()
     if r<.72: faibles+=1;print(f'  phrase {i} ({r:.2f}) attendu « {l["s"]} » entendu « {h} »')
 if faibles>len(P)*.2: bad.append(f'{faibles} phrases mal comprises sur {len(P)}')
+if P[0]['t']>.3 or P[0]['e']>3.2: print(f'  ouverture trop lente : première phrase de {P[0]["t"]:.1f} à {P[0]["e"]:.1f} s (viser la fin avant 2,6 s)')
 print(f'{d:.1f} s, {mo:.1f} Mo, {lu} LUFS, {faibles} phrase(s) à surveiller');print('ÉCHEC : '+' ; '.join(bad) if bad else 'CONTRÔLE OK');sys.exit(bool(bad))
