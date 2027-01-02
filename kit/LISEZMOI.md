@@ -47,6 +47,7 @@ Copier `kit/` ailleurs que dans le dépôt, puis `./installer.sh`.
 - Écrire `episode.js` sur le modèle de `exemple_episode.js` (épisode complet) et de `exemple_decors.js` (objets, pluie d'objets, moments de la journée, personnages variés). Les commentaires en tête de chaque fonction de `moteur.js` donnent les options.
 - Personnages : `new Perso({skin, top, pants, hair, iris, style, motif, ...})`. style : short long bun epi bald couettes frise carre. motif : rayures poche salopette coeur etoile boutons capuche. Aussi jupe, sac, cap, hat, cils, beard, glasses, tie, lamp. Méthodes : set(hauteur, largeur), at(x,y,z,rotation), face(bouche, sourcils, yeux, inclinaison, humeur de -1 triste à 1 sourire), talk(t), blink(t), walk(phase). Donner au héros une allure vraiment reconnaissable et varier les figurants.
 - Décors prêts : S1 rue, S2 classe, S3 cuisine, S4 coupe du sous-sol, S5 tunnel, S6 petit salon, S7 salle de bain. Pour en créer : `scene(ciel, soleil, ambiance)`, `sky(haut, bas)`, `ville(scene)`, `house`, `tree`, `cloud`, `herbes`, `voiture`, `banc`, `lampadaire`, `boite`, `pot`, `fenetre`, `mesh`.
+- `exemple_clans.js` (épisode 2) montre en plus : texte sur un panneau (`tx`), pièce meublée rapide (`piece`), téléphone tenu à l'oreille (`allo`), danse de groupe (`danse`), place à deux camps. À réutiliser comme technique, pas comme histoire ni comme décor.
 - Accessoires : `objet(nom, couleur)` et `pluieObjets(scene, noms, nombre, options)`.
 
 ### Ce qui rend l'image belle (à faire à chaque épisode)
@@ -58,7 +59,7 @@ Copier `kit/` ailleurs que dans le dépôt, puis `./installer.sh`.
 - Réglages par scène : `s.image = {flou, ex, sat, vig, teinte}` (flou du fond, exposition, saturation, bords sombres, teinte). Visage trop sombre : monter `ex` à 1.15. Ne pas activer ANTICRENELAGE (deux fois plus lent).
 - Caméra : angle 35 à 50, à hauteur des yeux ou un peu dessous, mouvement doux. Alterner très gros plan, plan moyen et plan large.
 - `shot(p(i), decor, (u,t)=>{…look(…)}, [{t,x,y,s,c}])` : un plan qui débute avec la phrase i. u = secondes depuis le début du plan. Placer dans chaque plan tout ce qui doit être visible : les personnages ajoutés avec `add(decor, nom, perso)` sont masqués à chaque image.
-- `EV.push([temps, son])` : cut, whoosh, grow, pop, boom, hit, drip, rise, fall, creak, zip, water, stop.
+- `EV.push([temps, son])` : cut, whoosh, grow, pop, boom, hit, drip, rise, fall, creak, zip, water, stop, sonne (sonnerie), sonne2 (tonalité d'appel). Pas de hit ni de boom pendant un mot court : il le couvre.
 - Finir par `lancer({fin:'Question ?', finA: temps})`.
 - Au moins deux décors nouveaux et un héros nouveau par épisode. Un plan toutes les 1,5 à 2,2 s, caméra toujours en mouvement. Visages lisibles, étiquettes hors des visages, rien d'important sous y = 1520 ni à droite de x = 940. Sous-titres à y = 1290.
 - Personnages cubiques maison : ne copier aucun jeu existant.

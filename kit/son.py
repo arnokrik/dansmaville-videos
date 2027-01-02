@@ -32,6 +32,8 @@ def fx(k):
     if k=='creak': x=T(.6);return bp(np.sign(np.sin(ph(70+50*np.sin(x*7)+30*x))),500,2400)*np.sin(np.pi*x/.6)*.12
     if k=='zip': x=T(1.1);return bp(rng.standard_normal(len(x)),2500,7000)*(np.sin(2*np.pi*26*x)>0)*.045
     if k=='water': x=T(1.7);return bp(rng.standard_normal(len(x)),250,1400)*(1+.6*np.sin(2*np.pi*5*x+3*np.sin(x*9)))*np.sin(np.pi*x/1.7)*.14
+    if k=='sonne': x=T(.95);return (np.sign(np.sin(2*np.pi*880*x))*.3+np.sin(2*np.pi*1320*x))*(np.sin(2*np.pi*18*x)>0)*((x%.5)<.36)*.05
+    if k=='sonne2': x=T(.8);return np.sin(2*np.pi*440*x)*np.minimum(1,x/.02)*np.minimum(1,(.8-x)/.02)*.07
     if k=='stop': x=T(.45);return np.sin(ph(420*np.exp(-x*6)+30))*np.exp(-x*4)*.13
 for t,k in json.load(open('ev.json')): add(t,fx(k))
 # musique originale : bpm, ton (demi-tons) et mode au choix, pour changer à chaque épisode

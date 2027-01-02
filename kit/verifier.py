@@ -14,7 +14,7 @@ def norm(s):
     s=unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode().replace('centimetres','cm');return re.sub(r'[^a-z0-9]','',s)
 faibles=0;P=[l for s in json.load(open('tl_ok.json'))['sc'] for l in s['L']]
 for i,l in enumerate(P):
-    a=x[int(max(0,l['t']-.1)*16000):int((l['e']+.15)*16000)];a=np.concatenate([np.zeros(4000,'float32'),a,np.zeros(20000,'float32')]);s=R.create_stream();s.accept_waveform(16000,a);R.decode_stream(s);h=s.result.text
+    a=x[int(max(0,l['t']-.1)*16000):int((l['e']+.15)*16000)];a=np.concatenate([np.zeros(4000,'float32'),a,np.zeros(20000,'float32')]);s=R.create_stream();s.set_option('max_tokens_per_second','20');s.accept_waveform(16000,a);R.decode_stream(s);h=s.result.text
     r=difflib.SequenceMatcher(None,norm(h),norm(l['s'])).ratio()
     if r<.72: faibles+=1;print(f'  phrase {i} ({r:.2f}) attendu « {l["s"]} » entendu « {h} »')
 if faibles>len(P)*.2: bad.append(f'{faibles} phrases mal comprises sur {len(P)}')

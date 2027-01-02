@@ -10,7 +10,7 @@ def norm(s):
     s=unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode().replace('centimetres','cm').replace('dix cm','10 cm').replace('onze','11');return re.sub(r'[^a-z0-9]','',s)
 def asr(x):
     y=np.interp(np.arange(0,len(x),SR/16000),np.arange(len(x)),x).astype('float32');y=np.concatenate([np.zeros(4000,'float32'),y,np.zeros(20000,'float32')])
-    s=R.create_stream();s.accept_waveform(16000,y);R.decode_stream(s);return s.result.text
+    s=R.create_stream();s.set_option('max_tokens_per_second','20');s.accept_waveform(16000,y);R.decode_stream(s);return s.result.text
 def trim(x):
     e=np.array([np.sqrt((x[i:i+441]**2).mean()) for i in range(0,len(x)-441,441)]);k=np.where(e>.008)[0];return x[max(0,k[0]-2)*441:min(len(x),(k[-1]+5)*441)]
 def pitch(x,p): return x if p==1 else np.interp(np.arange(0,len(x)-1,p),np.arange(len(x)),x).astype('float32')
